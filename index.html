@@ -1,0 +1,761 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دحيح ويب | علاء حسن - Alaa Hassan</title>
+    <!-- خطوط جوجل الاحترافية -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==========================================
+           1. الـ CSS والـ Styling الأساسي للموقع
+           ========================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Cairo', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* تعريف متغيرات الألوان للـ Light Mode */
+        :root {
+            --bg-primary: #ffffff;
+            --bg-navbar: rgba(255, 255, 255, 0.85);
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --accent-color: #6c5ce7;
+            --accent-hover: #5b4cc4;
+            --card-bg: #f8fafc;
+            --border-color: #e2e8f0;
+            --glow-shadow: rgba(108, 92, 231, 0.2);
+            --transition-speed: 0.4s;
+        }
+
+        /* تعريف متغيرات الألوان للـ Dark Mode */
+        [data-theme="dark"] {
+            --bg-primary: #0f172a;
+            --bg-navbar: rgba(15, 23, 42, 0.85);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent-color: #a29bfe;
+            --accent-hover: #8175ff;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --glow-shadow: rgba(162, 155, 254, 0.4);
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            transition: background-color var(--transition-speed) ease, color var(--transition-speed) ease;
+            overflow-x: hidden;
+        }
+
+        /* التحكم في اتجاهات النصوص بناءً على اللغة */
+        html[dir="rtl"] { font-family: 'Cairo', 'Poppins', sans-serif; }
+        html[dir="ltr"] { font-family: 'Poppins', 'Cairo', sans-serif; }
+
+        /* تنسيق شريط التنقل (Navbar) */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: var(--bg-navbar);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 999;
+            transition: background-color var(--transition-speed), border-color var(--transition-speed);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .logo span.highlight { color: var(--accent-color); }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 600;
+            margin: 0 15px;
+            transition: color 0.3s;
+            font-size: 1rem;
+        }
+
+        .nav-links a:hover, .nav-links a.active { color: var(--accent-color); }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn-control {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            transition: transform 0.3s, background-color var(--transition-speed), border-color 0.3s;
+        }
+
+        .btn-control:hover {
+            transform: scale(1.1);
+            border-color: var(--accent-color);
+        }
+
+        .lang-toggle-btn {
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        [data-theme="dark"] .sun-icon { display: block; }
+        [data-theme="dark"] .moon-icon { display: none; }
+        .sun-icon { display: none; }
+        .moon-icon { display: block; }
+
+        .btn-nav {
+            text-decoration: none;
+            background-color: var(--accent-color);
+            color: #fff !important;
+            padding: 8px 18px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: background 0.3s, transform 0.3s;
+        }
+
+        .btn-nav:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        /* تنسيق الـ Hero Section */
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 140px 20px 60px 20px;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+            width: 100%;
+        }
+
+        .hero-content { flex: 1; }
+
+        .welcome-text {
+            color: var(--accent-color);
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+            line-height: 1.2;
+        }
+
+        .hero-title .highlight { color: var(--accent-color); }
+
+        .hero-subtitle {
+            font-size: 1.6rem;
+            color: var(--text-main);
+            font-weight: 400;
+            margin-bottom: 24px;
+            opacity: 0.9;
+        }
+
+        .hero-description {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 35px;
+            max-width: 600px;
+        }
+
+        .tech-badge {
+            background-color: var(--card-bg);
+            padding: 3px 10px;
+            border-radius: 6px;
+            color: var(--accent-color);
+            font-weight: 700;
+            border: 1px solid var(--border-color);
+            font-size: 0.95rem;
+        }
+
+        .hero-btns { display: flex; gap: 20px; }
+
+        .btn-primary {
+            text-decoration: none;
+            background-color: var(--accent-color);
+            color: #fff;
+            padding: 14px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            box-shadow: 0 4px 14px var(--glow-shadow);
+            transition: background 0.3s, transform 0.3s;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-3px);
+        }
+
+        .btn-secondary {
+            text-decoration: none;
+            background-color: transparent;
+            color: var(--text-main);
+            padding: 14px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            border: 2px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: background 0.3s, transform 0.3s, border-color 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--card-bg);
+            transform: translateY(-3px);
+            border-color: var(--accent-color);
+        }
+
+/* منطقة الصورة والتأثير السائل */
+        .hero-image-area {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .image-glowing-wrapper {
+            position: relative;
+            width: 380px;
+            height: 380px;
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            background-color: var(--accent-color);
+            box-shadow: 0 0 40px var(--glow-shadow);
+            overflow: hidden;
+            animation: morphing 8s infinite ease-in-out;
+            border: 4px solid var(--border-color);
+        }
+
+        .hero-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .image-glowing-wrapper:hover .hero-img {
+            transform: scale(1.05);
+        }
+
+        /* أنميشن تموج الصورة */
+        @keyframes morphing {
+            0% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+            50% { border-radius: 50% 50% 30% 70% / 50% 60% 40% 50%; }
+            100% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+        }
+
+        /* التوافق التام مع شاشات الموبايل (Responsive) */
+        @media (max-width: 968px) {
+            .nav-links { display: none; }
+            .hero-container {
+                flex-direction: column-reverse !important;
+                text-align: center;
+                gap: 40px;
+                padding-top: 40px;
+            }
+            .hero-btns { justify-content: center; }
+            .image-glowing-wrapper {
+                width: 280px;
+                height: 280px;
+            }
+            .hero-title { font-size: 2.5rem; }
+            .hero-description { margin: 0 auto 30px auto; }
+        }
+
+        /* ستايل سيكشن About & Skills */
+        .about-section {
+            padding: 100px 20px;
+            border-top: 1px solid var(--border-color);
+            background-color: var(--bg-primary);
+            transition: background-color var(--transition-speed);
+        }
+
+        .about-container { max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 60px; }
+
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 25px;
+            color: var(--text-main);
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background-color: var(--accent-color);
+            border-radius: 2px;
+        }
+
+        html[dir="rtl"] .section-title::after { left: auto; right: 0; }
+
+        .about-text { color: var(--text-muted); font-size: 1.2rem; line-height: 1.8; max-width: 850px; }
+        .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 25px; margin-top: 15px; }
+
+        .skill-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 35px 20px;
+            border-radius: 16px;
+            text-align: center;
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .skill-card:hover { transform: translateY(-8px); border-color: var(--accent-color); box-shadow: 0 10px 20px var(--glow-shadow); }
+        .skill-icon { font-size: 2.6rem; margin-bottom: 15px; }
+        .skill-card h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 8px; color: var(--text-main); }
+        .skill-card p { font-size: 0.95rem; color: var(--text-muted); }
+
+        /* ستايل سيكشن المشاريع (Portfolio) */
+        .portfolio-section {
+            padding: 100px 20px;
+            border-top: 1px solid var(--border-color);
+            background-color: var(--bg-primary);
+            transition: background-color var(--transition-speed);
+        }
+
+        .portfolio-container { max-width: 1200px; margin: 0 auto; }
+        .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 30px; margin-top: 40px; }
+
+        .project-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .project-card:hover { transform: translateY(-10px); border-color: var(--accent-color); box-shadow: 0 15px 30px var(--glow-shadow); }
+        .project-img-placeholder { background: linear-gradient(135deg, var(--accent-color), var(--border-color)); height: 200px; display: flex; align-items: center; justify-content: center; font-size: 3.5rem; color: #fff; position: relative; }
+        .project-info { padding: 25px; display: flex; flex-direction: column; flex-grow: 1; }
+        .project-info h3 { font-size: 1.4rem; font-weight: 700; margin-bottom: 12px; color: var(--text-main); }
+        .project-info p { color: var(--text-muted); font-size: 1rem; line-height: 1.6; margin-bottom: 20px; flex-grow: 1; }
+        .project-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 25px; }
+        .project-tags span { background-color: var(--bg-primary); border: 1px solid var(--border-color); padding: 4px 12px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; color: var(--accent-color); }
+        .project-links { display: flex; gap: 15px; }
+        .project-links a { text-decoration: none; flex: 1; text-align: center; padding: 10px; border-radius: 8px; font-weight: 600; font-size: 0.95rem; transition: background 0.3s, transform 0.2s, border-color 0.3s; }
+        .btn-live { background-color: var(--accent-color); color: #fff; }
+        .btn-live:hover { background-color: var(--accent-hover); }
+        .btn-code { background-color: transparent; color: var(--text-main); border: 1px solid var(--border-color); }
+        .btn-code:hover { background-color: var(--bg-primary); border-color: var(--accent-color); }
+
+        /* ==========================================
+        3. ستايل سيكشن تواصل معي الجديد (Contact)
+           ========================================== */
+        .contact-section {
+            padding: 100px 20px;
+            border-top: 1px solid var(--border-color);
+            background-color: var(--bg-primary);
+            transition: background-color var(--transition-speed);
+        }
+
+        .contact-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            margin-top: 40px;
+        }
+
+        .contact-box {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .contact-box p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        /* فورم تواصل فاجر ومودرن */
+        .contact-form {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 40px;
+            border-radius: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .form-group input, .form-group textarea {
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            padding: 14px;
+            border-radius: 8px;
+            color: var(--text-main);
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px var(--glow-shadow);
+        }
+
+        .btn-submit {
+            background-color: var(--accent-color);
+            color: #fff;
+            border: none;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+            margin-top: 10px;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        /* الـ Footer الشيك */
+        .footer {
+            padding: 40px 20px;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            background-color: var(--card-bg);
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        /* التوافق التام مع شاشات الموبايل (Responsive) */
+        @media (max-width: 968px) {
+            .nav-links { display: none; }
+            .hero-container { flex-direction: column-reverse !important; text-align: center; gap: 40px; }
+            .hero-btns { justify-content: center; }
+            .image-glowing-wrapper { width: 280px; height: 360px; }
+            .hero-title { font-size: 2.5rem; }
+            .hero-description { margin: 0 auto 30px auto; }
+            .skills-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+            .projects-grid { grid-template-columns: 1fr; }
+            .contact-container { grid-template-columns: 1fr; gap: 40px; }
+            .contact-form { padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الشريط العلوي (Navbar) -->
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="logo" data-i18n="nav-logo">
+                <span class="highlight">دحيح</span> ويب
+            </div>
+            
+            <nav class="nav-links">
+                <a href="#home" class="active" data-i18n="nav-home">Home</a>
+                <a href="#about" data-i18n="nav-about">About</a>
+                <a href="#portfolio" data-i18n="nav-portfolio">Portfolio</a>
+                <a href="#contact" data-i18n="nav-contact">Contact</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button id="lang-toggle" class="btn-control lang-toggle-btn" aria-label="Toggle Language">AR</button>
+                <button id="theme-toggle" class="btn-control theme-toggle-btn" aria-label="Toggle Theme">
+                    <span class="sun-icon">☀️</span>
+                    <span class="moon-icon">🌙</span>
+                </button>
+                <a href="#contact" class="btn-nav" data-i18n="nav-hire">Hire Me</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- الواجهة الرئيسية Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h4 class="welcome-text" data-i18n="hero-welcome">Welcome to my digital space</h4>
+                <h1 class="hero-title" data-i18n="hero-name">I am <span class="highlight">Alaa Hassan</span></h1>
+                <h2 class="hero-subtitle" data-i18n="hero-subtitle">Front-End Developer & Problem Solver</h2>
+                <p class="hero-description" data-i18n="hero-desc">
+                    Passionate UI developer turning complex ideas into seamless web experiences. Blending code and problem-solving with a solid understanding of <span class="tech-badge">UI/UX</span> and active project management on <span class="tech-badge">GitHub</span>.
+                </p>
+                <div class="hero-btns">
+                    <a href="#portfolio" class="btn-primary" data-i18n="btn-work">See My Work</a>
+                    <a href="https://github.com" target="_blank" class="btn-secondary">GitHub</a>
+                </div>
+            </div>
+            <div class="hero-image-area">
+                <div class="image-glowing-wrapper">
+                    <img src="WhatsApp Image 2026-06-16 at 10.48.58 PM.jpeg"" alt="علاء حسن - Alaa Hassan" class="hero-img">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- سيكشن عني ومهاراتي (About & Skills) -->
+    <section id="about" class="about-section">
+        <div class="about-container">
+            <div class="about-info">
+                <h3 class="section-title" data-i18n="about-title">About Me</h3>
+                <p class="about-text" data-i18n="about-text-content">
+                    I am a Frontend Web Developer with a strong passion for solving logical problems and building pixel-perfect, interactive user interfaces. I love bridging the gap between elegant design and clean, maintainable code.
+                </p>
+            </div>
+            <div class="skills-area">
+                <h3 class="section-title" data-i18n="skills-title">My Tech Stack</h3>
+                <div class="skills-grid">
+                    <div class="skill-card"><div class="skill-icon">🌐</div><h3>HTML5</h3><p data-i18n="skill-desc-html">Semantic structuring</p></div>
+                    <div class="skill-card"><div class="skill-icon">🎨</div><h3>CSS3</h3><p data-i18n="skill-desc-css">Responsive layouts & Animations</p></div>
+                    <div class="skill-card"><div class="skill-icon">⚡</div><h3>JavaScript</h3><p data-i18n="skill-desc-js">Dynamic logic & ES6+</p></div>
+                    <div class="skill-card"><div class="skill-icon">✨</div><h3>UI/UX Design</h3><p data-i18n="skill-desc-ui">User-centered experiences</p></div>
+                    <div class="skill-card"><div class="skill-icon">🛠️</div><h3>Git & GitHub</h3><p data-i18n="skill-desc-git">Version control & Collaboration</p></div>
+                    <div class="skill-card"><div class="skill-icon">🧠</div><h3>Problem Solving</h3><p data-i18n="skill-desc-ps">Logical thinking & Algorithms</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- سيكشن المشاريع (Portfolio) -->
+    <section id="portfolio" class="portfolio-section">
+        <div class="portfolio-container">
+            <h3 class="section-title" data-i18n="portfolio-title">My Projects</h3>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-img-placeholder">🏢</div>
+                    <div class="project-info">
+                        <h3 data-i18n="proj1-title">Fayrouz Company Website</h3>
+                        <p data-i18n="proj1-desc">A fully customizable, high-performance web platform tailored for business management and brand showcase.</p>
+                        <div class="project-tags"><span>HTML5</span><span>CSS3</span></div>
+                        <div class="project-links"><a href="https://alaa404x.github.io/Fayrouz/" class="btn-live" data-i18n="btn-view">Live Demo</a></div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-img-placeholder">🚀</div>
+                    <div class="project-info">
+                        <h3 data-i18n="proj2-title">Creative Landing Page</h3>
+                        <p data-i18n="proj2-desc">An ultra-responsive landing page optimized for fast conversions, modern typography, and smooth layouts.</p>
+                        <div class="project-tags"><span>HTML5</span><span>CSS3</span><span>UI/UX</span></div>
+                        <div class="project-links"><a href="#" class="btn-live" data-i18n="btn-view">Live Demo</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- سيكشن تواصل معي الجديد (Contact) -->
+    <section id="contact" class="contact-section">
+        <div class="contact-container">
+            <div class="contact-box">
+                <h3 class="section-title" data-i18n="contact-title">Let's Create Something Great</h3>
+                <p data-i18n="contact-desc">Have a project in mind or looking to hire an elite frontend developer? Drop me a message and let's turn your ideas into digital reality.</p>
+            </div>
+
+            
+            <form class="contact-form" action="https://formspree.io/f/xaqzkvky" method="POST">
+                <div class="form-group">
+                    <label data-i18n="label-name">Your Name</label>
+                    <input type="text" required placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label data-i18n="label-email">Your Email</label>
+                    <input type="email" required placeholder="john@example.com">
+                </div>
+                <div class="form-group">
+                    <label data-i18n="label-msg">Your Message</label>
+                    <textarea rows="5" required placeholder="Tell me about your project..."></textarea>
+                </div>
+                <button type="submit" class="btn-submit" data-i18n="btn-send">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- الـ Footer النهائي -->
+    <footer class="footer">
+        <p>&copy; 2026 Alaa Hassan. All Rights Reserved. Built with ⚡ by Alaa</p>
+    </footer>
+
+    <!-- ==========================================
+       3. الـ JavaScript الذكي والترجمة المتكاملة
+       ========================================== */ -->
+    <script>
+        const translations = {
+            'en': {
+                'nav-logo': '<span class="highlight">Da⁷ee7</span> Web',
+                'nav-home': 'Home', 'nav-about': 'About', 'nav-portfolio': 'Portfolio', 'nav-contact': 'Contact', 'nav-hire': 'Hire Me',
+                'hero-welcome': 'Welcome to my digital space',
+                'hero-name': 'I am <span class="highlight">Alaa Hassan</span>',
+                'hero-subtitle': 'Front-End Developer & Problem Solver',
+                'hero-desc': 'Passionate UI developer turning complex ideas into seamless web experiences. Blending code and problem-solving with a solid understanding of <span class="tech-badge">UI/UX</span> and active project management on <span class="tech-badge">GitHub</span>.',
+                'btn-work': 'See My Work',
+                'about-title': 'About Me',
+                'about-text-content': 'I am a Frontend Web Developer with a strong passion for solving logical problems and building pixel-perfect, interactive user interfaces. I love bridging the gap between elegant design and clean, maintainable code.',
+                'skills-title': 'My Tech Stack',
+                'skill-desc-html': 'Semantic structuring', 'skill-desc-css': 'Responsive layouts & Animations', 'skill-desc-js': 'Dynamic logic & ES6+', 'skill-desc-ui': 'User-centered experiences', 'skill-desc-git': 'Version control & Collaboration', 'skill-desc-ps': 'Logical thinking & Algorithms',
+                'portfolio-title': 'My Masterpieces',
+                'proj1-title': 'Fayrouz Company Project', 'proj1-desc': 'An elite customized corporate website optimized for seamless business workflows and clean brand layouts.',
+                'proj2-title': 'High-Conversion Landing Page', 'proj2-desc': 'A sleek, lightning-fast landing page featuring flawless UI/UX transitions and pixel-perfect layouts.',
+                'btn-view': 'Live Preview', 'btn-code': 'Source Code',
+                // ترجمة سيكشن تواصل معي بالإنجليزي
+                'contact-title': "Let's Create Something Great",
+                'contact-desc': "Have a project in mind or looking to hire an elite frontend developer? Drop me a message and let's turn your ideas into digital reality.",
+                'label-name': 'Your Name', 'label-email': 'Your Email', 'label-msg': 'Your Message', 'btn-send': 'Send Message'
+            },
+            'ar': {
+                'nav-logo': '<span class="highlight">دحيح</span> ويب',
+                'nav-home': 'الرئيسية', 'nav-about': 'عني', 'nav-portfolio': 'أعمالي', 'nav-contact': 'تواصل معي', 'nav-hire': 'وظفني',
+                'hero-welcome': 'أهلاً بك في عالمي الرقمي',
+                'hero-name': 'أنا <span class="highlight">علاء حسن</span>',
+                'hero-subtitle': 'Front-End Developer & Problem Solver',
+                'hero-desc': 'مطور واجهات مستخدم شغوف بتحويل الأفكار المعقدة إلى تجارب ويب سلسة وتفاعلية. أدمج بين مهارات البرمجة وحل المشكلات مع فهم عميق لأسس الـ <span class="tech-badge">UI/UX</span> وإدارة المشاريع باستخدام <span class="tech-badge">GitHub</span>.',
+                'btn-work': 'رؤية أعمالي',
+                'about-title': 'من أنا؟',
+                'about-text-content': 'أنا مطور واجهات مستخدم (Frontend Developer) شغوف بحل المشكلات البرمجية وبناء واجهات مستخدم تفاعلية وبيرفكت. أحب دمج التصاميم الأنيقة مع الأكواد النظيفة والقابلة للتطوير.',
+                'skills-title': 'التقنيات والمهارات',
+                'skill-desc-html': 'بناء الهيكل البرمجي القياسي', 'skill-desc-css': 'التنسيق المتجاوب والأنميشن', 'skill-desc-js': 'المنطق البرمجي والعمليات الديناميكية', 'skill-desc-ui': 'تصميم تجارب مستخدم مريحة', 'skill-desc-git': 'إدارة المشاريع والعمل الجماعي', 'skill-desc-ps': 'التفكير المنطقي وحل المشكلات البرمجية',
+                'portfolio-title': 'أبرز مشاريعي',
+                'proj1-title': 'مشروع شركة فيروز', 'proj1-desc': 'موقع ويب احترافي مخصص لإدارة أعمال وهوية شركة فيروز، مع واجهة مستخدم فائقة السلاسة والأداء.',
+                'proj2-title': 'صفحة هبوط إبداعية', 'proj2-desc': 'صفحة هبوط عصرية وسريعة جداً متوافقة مع كل الشاشات، تركز على تقديم أفضل تجربة مستخدم والتحويل السريع للعملاء.',
+                'btn-view': 'معاينة حية', 'btn-code': 'كود المشروع',
+                // ترجمة سيكشن تواصل معي بالعربي
+                'contact-title': 'لنصنع شيئاً عظيماً معاً',
+                'contact-desc': 'هل لديك فكرة مشروع تريد تنفيذها أو تبحث عن مطور واجهات محترف لانضمام لفريقك؟ أرسل لي رسالة ودعنا نحول الأفكار لواقع رقمي ملموس.',
+                'label-name': 'الاسم بالكامل', 'label-email': 'البريد الإلكتروني', 'label-msg': 'نص الرسالة', 'btn-send': 'إرسال الرسالة'
+            }
+        };
+
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const langToggleBtn = document.getElementById('lang-toggle');
+
+        const currentTheme = localStorage.getItem('theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', currentTheme);
+
+        themeToggleBtn.addEventListener('click', () => {
+            let theme = document.documentElement.getAttribute('data-theme');
+            if (theme === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'light');
+                localStorage.setItem('theme', 'light');
+            } else {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+            }
+        });
+
+document.querySelector('.contact-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const form = this;
+    
+    fetch(form.action, {
+        method: form.method,
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' }
+    }).then(response => {
+        if (response.ok) {
+            alert(currentLang === 'ar' ? '🎉 تم إرسال رسالتك بنجاح!' : '🎉 Message sent successfully!');
+            form.reset();
+        } else {
+            alert('Oops! There was a problem.');
+        }
+    }).catch(error => {
+        alert('Oops! Network error.');
+    });
+});
+
+        let currentLang = localStorage.getItem('lang') || 'en';
+
+        function applyLanguage(lang) {
+            document.documentElement.lang = lang;
+            document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+            localStorage.setItem('lang', lang);
+            
+            langToggleBtn.textContent = lang === 'en' ? 'AR' : 'EN';
+            
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const translationKey = element.getAttribute('data-i18n');
+                if (translations[lang][translationKey]) {
+                    element.innerHTML = translations[lang][translationKey];
+                }
+            });
+        }
+
+        langToggleBtn.addEventListener('click', () => {
+            currentLang = currentLang === 'en' ? 'ar' : 'en';
+            applyLanguage(currentLang);
+        });
+
+        applyLanguage(currentLang);
+    </script>
+</body>
+</html>
